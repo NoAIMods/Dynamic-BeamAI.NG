@@ -1,0 +1,465 @@
+/*
+ * Dynamic BeamAI.NG - Cognition Monitor theme
+ * Version 0.1.0-early-access
+ *
+ * The NoAI design system. Tailwind utilities provide layout and spacing;
+ * this skin provides the brand layer on top: tokens, glass surfaces and the
+ * signature indigo-to-violet gradient. BeamNG's stock app styles apply
+ * aggressive defaults to every app container, so brand-critical rules carry
+ * !important to keep the design system authoritative.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.noai-root {
+  --noai-bg: rgba(10, 12, 24, 0.86);
+  --noai-surface: rgba(255, 255, 255, 0.05);
+  --noai-surface-hover: rgba(255, 255, 255, 0.09);
+  --noai-border: rgba(255, 255, 255, 0.10);
+  --noai-border-strong: rgba(129, 140, 248, 0.45);
+  --noai-text: #f1f5f9;
+  --noai-text-muted: #94a3b8;
+  --noai-text-faint: #64748b;
+  --noai-indigo: #6366f1;
+  --noai-violet: #8b5cf6;
+  --noai-emerald: #34d399;
+  --noai-amber: #fbbf24;
+  --noai-gradient: linear-gradient(135deg, var(--noai-indigo) 0%, var(--noai-violet) 100%);
+  --noai-radius-lg: 16px;
+  --noai-radius-md: 12px;
+  --noai-radius-sm: 8px;
+  --noai-shadow: 0 24px 48px -12px rgba(99, 102, 241, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--noai-bg) !important;
+  background-image:
+    radial-gradient(120% 60% at 0% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(139, 92, 246, 0.18) 0%, transparent 60%) !important;
+  border: 1px solid var(--noai-border);
+  border-radius: var(--noai-radius-lg) !important;
+  box-shadow: var(--noai-shadow);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  color: var(--noai-text) !important;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.noai-root *,
+.noai-root *::before,
+.noai-root *::after {
+  box-sizing: border-box;
+}
+
+.noai-root h1,
+.noai-root h2,
+.noai-root ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+.noai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--noai-border);
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.28) 0%, rgba(139, 92, 246, 0.14) 50%, transparent 100%);
+}
+
+.noai-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.noai-header > div:first-child > div:last-child {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.noai-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--noai-radius-md);
+  background: var(--noai-gradient);
+  box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.6);
+  font-size: 18px;
+}
+
+.noai-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  color: #fff !important;
+}
+
+.noai-subtitle {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--noai-text-muted);
+}
+
+/* Pills */
+.noai-pill,
+.noai-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.noai-pill-amber {
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+}
+
+.noai-live {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+
+.noai-live-off {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--noai-text-faint);
+}
+
+.noai-live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+}
+
+.noai-live-dot > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--noai-emerald);
+}
+
+.noai-live-ping {
+  animation: noai-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  opacity: 0.75;
+}
+
+.noai-live-off .noai-live-dot > span {
+  background: var(--noai-text-faint);
+  animation: none;
+}
+
+@keyframes noai-ping {
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Body */
+.noai-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  overflow-y: auto;
+}
+
+.noai-body::-webkit-scrollbar,
+.noai-stream::-webkit-scrollbar {
+  width: 6px;
+}
+
+.noai-body::-webkit-scrollbar-thumb,
+.noai-stream::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.35);
+  border-radius: 999px;
+}
+
+/* Glass surfaces */
+.noai-glass {
+  background: var(--noai-surface) !important;
+  border: 1px solid var(--noai-border) !important;
+  border-radius: var(--noai-radius-md) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.noai-glass:hover {
+  background: var(--noai-surface-hover) !important;
+  border-color: var(--noai-border-strong) !important;
+}
+
+/* Tiles */
+.noai-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noai-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px;
+}
+
+.noai-tile-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--noai-text-muted);
+}
+
+.noai-tile-value {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #fff !important;
+}
+
+.noai-tile-meta {
+  font-size: 10px;
+  color: var(--noai-text-faint);
+}
+
+.noai-tile-accent {
+  background: rgba(16, 185, 129, 0.10) !important;
+  border-color: rgba(52, 211, 153, 0.30) !important;
+}
+
+.noai-tile-accent .noai-tile-label {
+  color: #6ee7b7;
+}
+
+.noai-tile-value-accent {
+  color: #a7f3d0 !important;
+  text-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+}
+
+/* Cards */
+.noai-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.noai-card > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.noai-section-title {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1 !important;
+}
+
+.noai-mono {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--noai-text-muted);
+}
+
+/* Bars */
+.noai-track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.noai-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--noai-gradient) !important;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.noai-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.noai-bar-row .noai-track {
+  flex: 1 1 auto;
+}
+
+.noai-bar-label {
+  width: 108px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.noai-bar-value {
+  width: 36px;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 10px;
+  text-align: right;
+  color: var(--noai-text-muted);
+}
+
+/* Intent stream */
+.noai-stream {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  max-height: 160px;
+  overflow-y: auto;
+  list-style: none !important;
+}
+
+.noai-stream-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--noai-radius-sm);
+  font-size: 11px;
+  color: #cbd5e1;
+  transition: background 0.2s ease;
+}
+
+.noai-stream-item:hover {
+  background: var(--noai-surface-hover);
+}
+
+.noai-stream-time {
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 10px;
+  color: #a5b4fc;
+}
+
+.noai-empty {
+  padding: 8px 0;
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  color: var(--noai-text-faint);
+}
+
+/* Flags */
+.noai-flag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border-radius: var(--noai-radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.noai-flag:hover {
+  background: var(--noai-surface-hover);
+}
+
+.noai-flag > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.noai-flag-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--noai-text);
+}
+
+.noai-flag-desc {
+  font-size: 10px;
+  color: var(--noai-text-faint);
+}
+
+.noai-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 36px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: #334155 !important;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.noai-switch-on {
+  background: var(--noai-gradient) !important;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+}
+
+.noai-switch-knob {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transform: translateX(2px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.noai-switch-on .noai-switch-knob {
+  transform: translateX(18px);
+}
+
+/* Footer */
+.noai-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-top: 1px solid var(--noai-border);
+  background: rgba(2, 6, 23, 0.6);
+  font-size: 10px;
+  color: var(--noai-text-faint);
+}
+
+.noai-footer-brand {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--noai-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .noai-glass {
+    @apply rounded-xl border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .noai-pill {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider;
+  }
+
+  .noai-section-title {
+    @apply text-[11px] font-bold uppercase tracking-widest text-slate-300;
+  }
+}

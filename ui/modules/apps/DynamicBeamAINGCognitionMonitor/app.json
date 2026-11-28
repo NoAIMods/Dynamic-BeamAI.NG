@@ -1,0 +1,16 @@
+{
+  "domElement": "<dynamic-beam-aing-cognition-monitor></dynamic-beam-aing-cognition-monitor>",
+  "name": "Cognition Monitor",
+  "description": "Real-time visibility into the Dynamic BeamAI.NG human-authored driver behavior engine. Monitor active personas, intent horizons, yield windows and shared work budgets as they resolve. Early Access.",
+  "directive": "dynamicBeamAingCognitionMonitor",
+  "types": ["ui.apps.categories.debug"],
+  "author": "NoAIMods",
+  "version": "0.1.0-early-access",
+  "css": {
+    "width": "400px",
+    "height": "560px",
+    "top": "80px",
+    "right": "24px"
+  },
+  "preview": "app.png"
+}

@@ -1,0 +1,115 @@
+<div class="noai-root relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/80 font-sans text-slate-100 shadow-2xl shadow-indigo-500/20 backdrop-blur-xl">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/ui/modules/apps/DynamicBeamAINGCognitionMonitor/dist/output.css">
+  <link rel="stylesheet" href="/ui/modules/apps/DynamicBeamAINGCognitionMonitor/noai-theme.css">
+
+  <!-- Header -->
+  <header class="noai-header flex items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-indigo-600/30 via-violet-600/20 to-transparent px-4 py-3">
+    <div class="flex items-center gap-3">
+      <div class="noai-logo flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-lg shadow-lg shadow-violet-500/40">🧠</div>
+      <div class="flex flex-col leading-tight">
+        <h1 class="noai-title text-sm font-bold tracking-tight text-white">Cognition Monitor</h1>
+        <span class="noai-subtitle text-[10px] font-medium uppercase tracking-widest text-slate-400">Dynamic BeamAI.NG · v{{ telemetry.version }}</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="noai-pill noai-pill-amber inline-flex items-center rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300" ng-if="telemetry.earlyAccess">Early Access</span>
+      <span class="noai-live inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300" ng-class="{ 'noai-live-off': !isLive }">
+        <span class="noai-live-dot relative flex h-2 w-2">
+          <span class="noai-live-ping absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        </span>
+        {{ isLive ? 'Live' : 'Idle' }}
+      </span>
+    </div>
+  </header>
+
+  <main class="noai-body flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-4">
+
+    <!-- Stat tiles -->
+    <section class="noai-tiles grid grid-cols-2 gap-3">
+      <div class="noai-tile noai-glass flex flex-col gap-1 rounded-xl border border-white/10 bg-white/5 p-3 shadow-inner transition-all duration-300 hover:border-indigo-400/40 hover:bg-white/10">
+        <span class="noai-tile-label text-[10px] font-semibold uppercase tracking-widest text-slate-400">Active Personas</span>
+        <span class="noai-tile-value text-2xl font-extrabold tabular-nums text-white">{{ telemetry.activePersonas }}</span>
+        <span class="noai-tile-meta text-[10px] text-slate-500">{{ telemetry.managedVehicles }} vehicles managed</span>
+      </div>
+      <div class="noai-tile noai-glass flex flex-col gap-1 rounded-xl border border-white/10 bg-white/5 p-3 shadow-inner transition-all duration-300 hover:border-indigo-400/40 hover:bg-white/10">
+        <span class="noai-tile-label text-[10px] font-semibold uppercase tracking-widest text-slate-400">Mean Intent Horizon</span>
+        <span class="noai-tile-value text-2xl font-extrabold tabular-nums text-white">{{ formatSeconds(telemetry.meanIntentHorizon) }}</span>
+        <span class="noai-tile-meta text-[10px] text-slate-500">Lookahead per decision</span>
+      </div>
+      <div class="noai-tile noai-glass flex flex-col gap-1 rounded-xl border border-white/10 bg-white/5 p-3 shadow-inner transition-all duration-300 hover:border-indigo-400/40 hover:bg-white/10">
+        <span class="noai-tile-label text-[10px] font-semibold uppercase tracking-widest text-slate-400">Yield Window</span>
+        <span class="noai-tile-value text-2xl font-extrabold tabular-nums text-white">{{ formatSeconds(telemetry.yieldWindow) }}</span>
+        <span class="noai-tile-meta text-[10px] text-slate-500">Fleet average</span>
+      </div>
+      <div class="noai-tile noai-tile-accent noai-glass flex flex-col gap-1 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 shadow-inner transition-all duration-300 hover:border-emerald-400/60">
+        <span class="noai-tile-label text-[10px] font-semibold uppercase tracking-widest text-emerald-300">Human Confidence</span>
+        <span class="noai-tile-value noai-tile-value-accent text-2xl font-extrabold tabular-nums text-emerald-200">{{ percent(telemetry.humanConfidence) }}%</span>
+        <span class="noai-tile-meta text-[10px] text-emerald-400/70">Verified human-authored</span>
+      </div>
+    </section>
+
+    <!-- Work budget -->
+    <section class="noai-card noai-glass flex flex-col gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
+      <div class="flex items-center justify-between">
+        <h2 class="noai-section-title text-[11px] font-bold uppercase tracking-widest text-slate-300">Shared Work Budget</h2>
+        <span class="noai-mono font-mono text-[10px] tabular-nums text-slate-400">{{ telemetry.budgetUsedMs | number:2 }} / {{ telemetry.cognitionBudgetMs | number:2 }} ms</span>
+      </div>
+      <div class="noai-track h-2 w-full overflow-hidden rounded-full bg-slate-800">
+        <div class="noai-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500 ease-out" ng-style="{ width: budgetPercent() + '%' }"></div>
+      </div>
+    </section>
+
+    <!-- Persona mix -->
+    <section class="noai-card noai-glass flex flex-col gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+      <h2 class="noai-section-title text-[11px] font-bold uppercase tracking-widest text-slate-300">Persona Mix</h2>
+      <div class="flex flex-col gap-2">
+        <div class="noai-bar-row flex items-center gap-3" ng-repeat="persona in telemetry.personaMix | orderBy:'-share' track by persona.name">
+          <span class="noai-bar-label w-28 truncate text-[11px] font-medium text-slate-300">{{ persona.name }}</span>
+          <div class="noai-track relative h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
+            <div class="noai-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500 ease-out" ng-style="{ width: percent(persona.share) + '%' }"></div>
+          </div>
+          <span class="noai-bar-value w-9 text-right font-mono text-[10px] tabular-nums text-slate-400">{{ percent(persona.share) }}%</span>
+        </div>
+        <div class="noai-empty py-2 text-center text-[11px] italic text-slate-500" ng-if="!telemetry.personaMix.length">Awaiting persona assignment…</div>
+      </div>
+    </section>
+
+    <!-- Intent stream -->
+    <section class="noai-card noai-glass flex flex-col gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
+      <div class="flex items-center justify-between">
+        <h2 class="noai-section-title text-[11px] font-bold uppercase tracking-widest text-slate-300">Live Intent Stream</h2>
+        <span class="noai-mono font-mono text-[10px] text-slate-500">{{ telemetry.intentStream.length }} events</span>
+      </div>
+      <ul class="noai-stream flex max-h-40 flex-col-reverse gap-1 overflow-y-auto pr-1">
+        <li class="noai-stream-item flex items-start gap-2 rounded-lg px-2 py-1 text-[11px] text-slate-300 transition-colors hover:bg-white/5" ng-repeat="event in telemetry.intentStream track by $index">
+          <span class="noai-stream-time shrink-0 font-mono text-[10px] tabular-nums text-indigo-300">{{ formatTime(event.t) }}</span>
+          <span class="noai-stream-text leading-snug">{{ event.text }}</span>
+        </li>
+        <li class="noai-empty py-2 text-center text-[11px] italic text-slate-500" ng-if="!telemetry.intentStream.length">No intents resolved yet.</li>
+      </ul>
+    </section>
+
+    <!-- Flags -->
+    <section class="noai-card noai-glass flex flex-col gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
+      <h2 class="noai-section-title text-[11px] font-bold uppercase tracking-widest text-slate-300">Behavior Flags</h2>
+      <div class="noai-flag flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/5" ng-repeat="flag in flagDefinitions track by flag.key" ng-click="toggleFlag(flag.key)">
+        <div class="flex flex-col">
+          <span class="noai-flag-label text-xs font-semibold text-slate-100">{{ flag.label }}</span>
+          <span class="noai-flag-desc text-[10px] text-slate-500">{{ flag.description }}</span>
+        </div>
+        <button type="button" class="noai-switch relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-400" ng-class="{ 'noai-switch-on bg-indigo-500': telemetry.flags[flag.key], 'bg-slate-700': !telemetry.flags[flag.key] }">
+          <span class="noai-switch-knob inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200" ng-class="{ 'translate-x-4': telemetry.flags[flag.key], 'translate-x-0.5': !telemetry.flags[flag.key] }"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="noai-footer flex items-center justify-between border-t border-white/10 bg-slate-950/60 px-4 py-2 text-[10px] text-slate-500">
+    <span class="noai-footer-brand font-semibold tracking-wide">Powered by No AI</span>
+    <span class="noai-footer-meta">NoAIMods</span>
+  </footer>
+</div>
