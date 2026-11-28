@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "name": "Dynamic BeamAI.NG",
+  "version": "0.1.0-early-access",
+  "entry": "dynamicBeamAING",
+  "modules": [
+    "ge/extensions/dynamic_beamaing/compatibility",
+    "ge/extensions/dynamic_beamaing/personas",
+    "ge/extensions/dynamic_beamaing/cognition",
+    "ge/extensions/dynamic_beamaing/intentJournal",
+    "ge/extensions/dynamic_beamaing/workBudget",
+    "ge/extensions/dynamic_beamaing/telemetry"
+  ],
+  "vehicleExtensions": ["dynamicBeamAINGDriver"],
+  "uiApps": ["DynamicBeamAINGCognitionMonitor"],
+  "requiresGameVersion": "0.36.4",
+  "nativeCognitionVersion": "0.37.0"
+}
