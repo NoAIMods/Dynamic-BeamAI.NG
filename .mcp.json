@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "beamng": {
+      "type": "http",
+      "url": "http://127.0.0.1:29292/mcp"
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    }
+  }
+}

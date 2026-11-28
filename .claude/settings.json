@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Edit(lua/**)",
+      "Edit(ui/**)",
+      "Edit(scripts/**)",
+      "Bash(git status)",
+      "Bash(git diff:*)"
+    ],
+    "deny": [
+      "Bash(BeamNG.drive.exe:*)",
+      "Bash(luacheck:*)",
+      "Bash(npm run build:*)"
+    ]
+  },
+  "includeCoAuthoredBy": false
+}
