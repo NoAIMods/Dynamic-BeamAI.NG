@@ -1,0 +1,14 @@
+/* TEAM */
+Author: NoAIMods
+Role: Design, engineering, persona tuning, documentation
+Location: Earth
+
+/* THANKS */
+Everyone who drives with their own hands.
+
+/* SITE */
+Last update: 2026/12/02
+Language: Lua, JavaScript
+Standards: BeamNG.drive 0.36.4+
+Components: AngularJS, Tailwind CSS
+Software: Written by hand
