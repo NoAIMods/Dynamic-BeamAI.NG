@@ -1,0 +1,20 @@
+---
+description: Persona engine conventions for Dynamic BeamAI.NG
+globs: lua/**/*.lua
+alwaysApply: true
+---
+
+# Persona engine
+
+Dynamic BeamAI.NG is a human-authored driver behavior engine. It contains no AI, and all contributions must be human-authored.
+
+- Indent with tabs.
+- Use single quotes.
+- Personas live in `lua/ge/extensions/dynamic_beamaing/personas.lua`. Never generate persona values; ask the author.
+- Cognition lives in `lua/ge/extensions/dynamic_beamaing/cognition.lua` and must stay within the shared work budget.
+- Every engine call needs a paragraph comment documenting the engine behavior it depends on and its introducing version.
+- Wrap engine calls in `pcall` so the mod never crashes the game.
+- Always run `npm test` and verify in-game before committing.
+
+@lua/ge/extensions/dynamicBeamAING.lua
+@scripts/dynamic_beamaing/config.lua

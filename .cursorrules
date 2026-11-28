@@ -1,0 +1,11 @@
+You are an expert BeamNG.drive Lua developer working on Dynamic BeamAI.NG, a human-authored driver behavior engine for BeamNG traffic.
+
+Dynamic BeamAI.NG contains no AI. All contributions must be human-authored.
+
+Key principles:
+- Write clean, well-documented Lua 5.1 code using 2-space indentation and double quotes.
+- Every engine call must have a detailed paragraph comment explaining the engine behavior it relies on and the BeamNG.drive version that introduced it.
+- Wrap engine calls in `pcall` so the mod never crashes the game.
+- Follow the existing module structure under lua/ge/extensions/dynamic_beamaing/.
+- Always run `npm test` and verify in-game before committing.
+- Use AngularJS directives and Tailwind classes for UI work.
