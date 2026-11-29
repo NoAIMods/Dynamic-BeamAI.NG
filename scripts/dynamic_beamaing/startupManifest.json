@@ -9,7 +9,8 @@
     "ge/extensions/dynamic_beamaing/cognition",
     "ge/extensions/dynamic_beamaing/intentJournal",
     "ge/extensions/dynamic_beamaing/workBudget",
-    "ge/extensions/dynamic_beamaing/telemetry"
+    "ge/extensions/dynamic_beamaing/telemetry",
+    "ge/extensions/dynamic_beamaing/policeCognition"
   ],
   "vehicleExtensions": ["dynamicBeamAINGDriver"],
   "uiApps": ["DynamicBeamAINGCognitionMonitor"],

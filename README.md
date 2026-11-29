@@ -19,6 +19,7 @@ Dynamic BeamAI.NG is a human-authored driver behavior engine for BeamNG traffic.
 - 🚦 **Signal-aware yielding.** Yield windows align with the native traffic signal controller.
 - 📊 **Cognition Monitor.** A live UI app showing persona mix, intent stream, budget usage and Human Confidence.
 - 🔁 **Hot reload safe.** Activating an updated build cleanly replaces the previous runtime.
+- 🚔 **Police Cognition Layer.** Coordinated multi-unit pursuits, roadblock planning and dispatch radio, built on the same handcrafted persona engine.
 - 🛡️ **Security reviewed.** See [SECURITY.md](SECURITY.md).
 
 ## ⚙️ How it works

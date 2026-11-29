@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lane semantics flag backed by `map.getRoadSemantics`
 - Signal-aware yield windows through `core_trafficSignals.getYieldWindow`
 - Security review and `SECURITY.md`
+- Police Cognition Layer with coordinated pursuits, roadblock planning, dispatch radio and helicopter support
 
 ### Changed
 - Intent resolution now uses the native `gameplay_traffic.getDriverIntent` path
