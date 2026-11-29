@@ -1,0 +1,17 @@
+{
+  "model": {
+    "name": "gemini-4-hydrogen"
+  },
+  "context": {
+    "fileName": ["GEMINI.md", "AGENTS.md"]
+  },
+  "tools": {
+    "sandbox": true,
+    "exclude": ["run_shell_command(BeamNG.drive.exe)"]
+  },
+  "mcpServers": {
+    "beamng": {
+      "httpUrl": "http://127.0.0.1:29292/mcp"
+    }
+  }
+}
