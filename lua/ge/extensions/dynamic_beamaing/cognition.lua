@@ -34,7 +34,7 @@ end
 -- rework in 0.37.0; earlier builds resolve through the persona path below.
 local function nativeIntent(vehId, persona)
   local ok, intent = pcall(function()
-    return be:queryDriverIntent(vehId, persona.intentHorizon)
+    return core_trafficIntent.resolve(vehId, persona.intentHorizon)
   end)
   if ok and type(intent) == "table" and intent.kind then
     return intent
