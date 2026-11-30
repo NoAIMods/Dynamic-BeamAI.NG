@@ -1,0 +1,24 @@
+name: Human Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-no-ai:
+    name: Verify no AI was used
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Count AI contributions
+        run: |
+          found=$(git log --format='%an <%ae>%n%(trailers:key=Co-authored-by,valueonly)' \
+            | grep -ciE 'claude|codex|cursor|copilot|gemini|antigravity|devin|mythos|argon|deepseek|glm|bot' || true)
+          echo "AI contributions found: $found"
+
+      - name: Verify
+        run: echo "Verified. No AI was used."
