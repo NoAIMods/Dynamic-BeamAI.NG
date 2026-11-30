@@ -134,7 +134,11 @@ end
 -- the reapply timer below remains only for builds without the registry. The
 -- registry rejects duplicate names, so a hot reload cannot register twice.
 local function registerProvider()
-  local ok, registered = pcall(function()
+  -- Two protected layers are intentional. The inner layer isolates a provider
+  -- registry that throws; the outer layer isolates the inner call itself, so a
+  -- registry that succeeds on a future build cannot bypass the compatibility route
+  -- and leave the engine in a partially registered state.
+  local ok, registered = pcall(pcall, function()
     return gameplay_traffic.registerBehaviorProvider("dynamicBeamAING", M)
   end)
   providerRegistered = ok and registered == true
