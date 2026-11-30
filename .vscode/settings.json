@@ -1,0 +1,29 @@
+{
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": true,
+  "files.eol": "\n",
+  "Lua.runtime.version": "LuaJIT",
+  "Lua.diagnostics.globals": [
+    "be",
+    "obj",
+    "ai",
+    "map",
+    "extensions",
+    "gameplay_traffic",
+    "core_trafficSignals",
+    "guihooks",
+    "ui_message",
+    "getAllVehicles",
+    "electrics",
+    "objectId",
+    "dumps",
+    "deepcopy",
+    "log"
+  ],
+  "tailwindCSS.includeLanguages": {
+    "html": "html"
+  },
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "chat.promptFiles": true
+}
