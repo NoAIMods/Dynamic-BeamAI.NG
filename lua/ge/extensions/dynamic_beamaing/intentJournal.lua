@@ -14,11 +14,11 @@ function M.setCapacity(n)
 end
 
 function M.push(t, text)
-    head = head % capacity + 1
-    entries[head] = { t = t, text = text }
-    if count < capacity then
-        count = count + 1
-    end
+  head = head % capacity + 1
+  entries[head] = { t = t, text = text }
+  if count < capacity then
+    count = count + 1
+  end
 end
 
 -- Oldest first, newest last. The UI renders in this order and scrolls to the
