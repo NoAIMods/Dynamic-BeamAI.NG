@@ -38,7 +38,7 @@ Traffic spawn ──▶ Adoption ──▶ Persona assignment ──▶ Cognitio
 5. **Yielding and lanes.** Yield windows come from `core_trafficSignals.getYieldWindow`, and lane discipline from `map.getRoadSemantics`.
 6. **Journal.** Resolved intents are written to the intent journal and streamed to the Cognition Monitor.
 
-Every native path has a compatibility path for builds that predate it, so the pesona engine runs on any supported version.
+Every native path has a compatibility path for builds that predate it, so the persona engine runs on any supported version.
 
 ## 👥 Personas
 
