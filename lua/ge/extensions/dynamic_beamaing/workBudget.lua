@@ -52,7 +52,7 @@ function M:run(set, maxCount, fn)
     end
     visited = visited + 1
     self.usedMs = self:elapsedMs()
-    if self.usedMs >= self.budgetMs then
+    if self.usedMs > self.budgetMs then
       break
     end
   end
