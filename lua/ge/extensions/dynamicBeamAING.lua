@@ -1,5 +1,5 @@
 -- Dynamic BeamAI.NG
--- Human-authored driver behavior engine for BeamNG.drive traffic AI.
+-- Human-authored driver behavior engine for BeamNG.drive traffic.
 -- Early Access. Copyright (c) 2026 NoAIMods.
 --
 -- Architecture
