@@ -1,7 +1,7 @@
 {
   "name": "Dynamic BeamAI.NG",
   "author": "NoAIMods",
-  "version": "0.1.0-early-access",
+  "version": "0.1.1-early-access",
   "description": "Human-authored driver behavior engine for BeamNG traffic. Twelve handcrafted personas, intent resolution under shared work budgets, and a live Cognition Monitor. No AI.",
   "tag_line": "Handcrafted traffic cognition. No AI. (Early Access)",
   "tags": ["no-ai", "human-made", "handcrafted", "traffic", "realism", "early-access"],
