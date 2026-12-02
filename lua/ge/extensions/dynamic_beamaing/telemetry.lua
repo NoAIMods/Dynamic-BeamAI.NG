@@ -13,12 +13,14 @@ end
 function M.build(state)
   local counts, total = {}, 0
   local horizonSum, yieldSum = 0, 0
+  local densitySum = 0
   for _, record in pairs(state.adopted) do
     local name = record.persona.name
     counts[name] = (counts[name] or 0) + 1
     total = total + 1
     horizonSum = horizonSum + record.persona.intentHorizon
     yieldSum = yieldSum + (record.yieldWindow or record.persona.yieldWindow)
+    densitySum = densitySum + (record.volumetricDensity or 0)
   end
 
   local mix = {}
@@ -58,6 +60,7 @@ function M.build(state)
     -- handcrafted persona, so there is no model output whose confidence could
     -- be lower.
     humanConfidence = 1,
+    volumetricDensity = total > 0 and round(densitySum / total, 3) or 0,
     cognitionBudgetMs = round(state.budgetMs, 2),
     budgetUsedMs = round(state.budgetUsedMs, 3),
     personaMix = mix,
@@ -67,6 +70,7 @@ function M.build(state)
       sharedWorkBudgets = state.config.sharedWorkBudgets,
       intentSmoothing = state.config.intentSmoothing,
       laneSemantics = state.config.laneSemantics,
+      volumetricIntelligence = state.config.volumetricIntelligence,
     },
   }
 end

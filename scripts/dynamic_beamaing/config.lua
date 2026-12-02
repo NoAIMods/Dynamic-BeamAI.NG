@@ -30,6 +30,10 @@ return {
   laneSemantics = true,
   roadSemanticsCacheCell = 10,
 
+  -- Volumetric Intelligence
+  volumetricIntelligence = true,
+  volumetricRadius = 45,
+
   -- Persona reapplication
   personaReapplyInterval = 8,
   personaReapplyJitter = 0.4,

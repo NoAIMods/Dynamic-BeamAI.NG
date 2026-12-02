@@ -20,6 +20,7 @@ local cognition = require("ge/extensions/dynamic_beamaing/cognition")
 local intentJournal = require("ge/extensions/dynamic_beamaing/intentJournal")
 local workBudget = require("ge/extensions/dynamic_beamaing/workBudget").new()
 local telemetry = require("ge/extensions/dynamic_beamaing/telemetry")
+local volumetricIntelligence = require("ge/extensions/dynamic_beamaing/volumetricIntelligence")
 
 M.dependencies = { "gameplay_traffic" }
 
@@ -47,6 +48,11 @@ local defaults = {
   adaptiveCognition = true,
   intentSmoothing = true,
   laneSemantics = true,
+  volumetricIntelligence = true,
+  volumetricRadius = 40,
+  volumetricSamples = 8,
+  volumetricYieldGain = 0.35,
+  volumetricAggressionDamping = 0.3,
   intentSmoothingFactor = 0.18,
   intentConfidenceFloor = 0.35,
   intentConfidenceCeiling = 0.97,
@@ -197,7 +203,12 @@ local function personaFor(vehId)
 end
 
 local function sendPersona(veh, record)
-  local payload = serialize(record.persona)
+  local persona = record.persona
+  if record.volumetricDensity and record.volumetricDensity > 0 then
+    persona = deepcopy(record.persona)
+    persona.aggression = persona.aggression * volumetricIntelligence.aggressionScale(record.volumetricDensity, config)
+  end
+  local payload = serialize(persona)
   veh:queueLuaCommand(string.format(
     "extensions.load(%q) if extensions.%s then extensions.%s.applyPersona(%s) end",
     driverExtensionName, driverExtensionName, driverExtensionName, payload))
@@ -310,6 +321,8 @@ local function think(record)
   record.lastPos = pos
 
   record.yieldWindow = cognition.yieldWindow(record.id, record.persona, config)
+  record.volumetricDensity = volumetricIntelligence.sample(record, adopted, config)
+  record.yieldWindow = record.yieldWindow * volumetricIntelligence.yieldScale(record.volumetricDensity, config)
   cognition.roadSemantics(pos, config)
 
   if speed >= config.minimumSpeedForIntent then
@@ -464,7 +477,7 @@ end
 -- Flags take effect on the next cognition tick. Each flag is read at the point of
 -- use rather than cached, so toggling from the Cognition Monitor never needs a
 -- reload.
-local flagNames = { adaptiveCognition = true, sharedWorkBudgets = true, intentSmoothing = true, laneSemantics = true }
+local flagNames = { adaptiveCognition = true, sharedWorkBudgets = true, intentSmoothing = true, laneSemantics = true, volumetricIntelligence = true }
 
 local function setFlag(name, value)
   if not flagNames[name] then

@@ -41,6 +41,7 @@ angular.module('beamng.apps')
         meanIntentHorizon: 0,
         yieldWindow: 0,
         humanConfidence: 1,
+        volumetricDensity: 0,
         cognitionBudgetMs: 0,
         budgetUsedMs: 0,
         personaMix: [],
@@ -49,7 +50,8 @@ angular.module('beamng.apps')
           adaptiveCognition: true,
           sharedWorkBudgets: true,
           intentSmoothing: true,
-          laneSemantics: true
+          laneSemantics: true,
+          volumetricIntelligence: true
         }
       };
 
@@ -63,7 +65,8 @@ angular.module('beamng.apps')
         { key: 'adaptiveCognition', label: 'Adaptive Cognition', description: 'Scales persona reasoning depth with traffic density.' },
         { key: 'sharedWorkBudgets', label: 'Shared Work Budgets', description: 'Distributes cognition time evenly across the fleet.' },
         { key: 'intentSmoothing', label: 'Intent Smoothing', description: 'Filters intent transitions for natural driver behavior.' },
-        { key: 'laneSemantics', label: 'Lane Semantics', description: 'Resolves lane meaning from road context.' }
+        { key: 'laneSemantics', label: 'Lane Semantics', description: 'Resolves lane meaning from road context.' },
+        { key: 'volumetricIntelligence', label: 'Volumetric Intelligence', description: 'Reasons inside a spherical intelligence volume around each driver.' }
       ];
 
       scope.lastUpdate = 0;
