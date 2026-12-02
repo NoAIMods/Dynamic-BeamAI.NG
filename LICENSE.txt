@@ -1,0 +1,11 @@
+NoAIMods — Mod Distribution License
+
+Copyright © 2026 NoAIMods. All rights reserved.
+
+You may use this mod for normal personal gameplay. You may not distribute, reupload, share, mirror, or sell this mod, or any modified or derivative version of it, without explicit written permission from NoAIMods. Permission granted for one version does not extend to any other version.
+
+You may not extract, reuse, or adapt the persona definitions, cognition logic, or user interface of this mod in other projects.
+
+These terms do not override applicable law, third-party licenses, or rights already granted under BeamNG's terms.
+
+Scope: These terms apply only to material owned by NoAIMods. Third-party material retains its original terms.
