@@ -1,5 +1,6 @@
 # Dynamic BeamAI.NG
 
+![100% Human Made](https://img.shields.io/badge/100%25-human%20made-brightgreen)
 ![Early Access](https://img.shields.io/badge/status-early%20access-orange)
 ![No AI](https://img.shields.io/badge/AI-none-blue)
 ![BeamNG.drive](https://img.shields.io/badge/BeamNG.drive-0.36.4%2B-red)
