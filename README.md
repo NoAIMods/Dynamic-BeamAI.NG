@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="logo_FINAL_final%20(2).jpg" alt="Dynamic BeamAI.NG logo" width="150">
+  <img src="wordmark%20NEW%20-%20use%20this%20one.jpg" alt="Dynamic BeamAI.NG" width="600">
+</p>
+
 # Dynamic BeamAI.NG
 
 ![100% Human Made](https://img.shields.io/badge/100%25-human%20made-brightgreen)
