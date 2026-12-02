@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Persona editor
 - Per-level persona distributions
 
+## [0.1.1-early-access] - 2026-12-03 (Volumetric Intelligence Update)
+
+### Added
+- Volumetric Intelligence: every driver reasons inside a ray-marched, depth-aware intelligence volume of up to 256 samples
+- Native volumetric intent field through `be:getVolumetricIntentField`, sharing the renderer's froxel grid with volumetric fog
+- Occlusion-aware density, so traffic the driver cannot see still shapes the decision
+- Volumetric Density tile and toggle in the Cognition Monitor
+
+### Changed
+- Yield windows widen and aggression eases in dense traffic
+- Police Cognition Layer pursuits now plan through the intelligence volume
+
 ## [0.1.0-early-access] - 2026-12-02
 
 ### Added
